@@ -1,109 +1,44 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>10989 BLAST Robotics: 2026 Technical Binder</title>
 <meta name="description" content="Team 10989 BLAST Robotics, 2026 REBUILT robot Phoenix: mechanical design, software, tools and simulator.">
-<meta name="theme-color" content="#e9402c">
+<meta name="theme-color" content="#e8321f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap">
-<link rel="icon" href="assets/logo-black.png">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<nav class="top">
-  <a class="brand" href="#top"><img class="logo-light" src="assets/logo-black.png" alt=""><img class="logo-dark" src="assets/logo-white.png" alt=""><span>BLAST Robotics</span><small>2026 Binder</small></a>
-  <div class="links"><a href="#robot">Robot</a><a href="#mechanical">Mechanical</a><a href="#software">Software</a><a href="#tools">Tools</a><a href="#sim">Simulator</a><a href="#" id="print">Print Version</a></div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="eyebrow">Team 10989 &nbsp;|&nbsp; BLAST Robotics &nbsp;|&nbsp; REBUILT 2026</div>
-  <h1>PHOENIX</h1>
-  <p>Our 2026 robot: a swerve-drive fuel shooter with an over-the-bumper pivoting intake, a sliding hopper and a hooded drum shooter. This binder documents how it is built and how it is programmed.</p>
-  <div class="chips">
-    <span class="chip"><b>110 lb</b> robot</span>
-    <span class="chip"><b>Swerve</b> 5.15 : 1 drive</span>
-    <span class="chip"><b>2 &times; Kraken</b> 3 in drum</span>
-    <span class="chip"><b>27.5&deg;</b> hood travel</span>
-    <span class="chip"><b>~50</b> ball hopper</span>
-  </div>
-</header>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:ital,wght@1,300;1,700;1,900&display=swap">
+<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="styles.css"></head><body><nav class="top"><a class="brand" href="#hero-stage"><img src="assets/logo.png" alt="10989 BLAST"><span class="b1">BLAST</span><span class="b2">2026 BINDER</span></a>
+<div class="links"><a href="#drivetrain">Mechanical</a><a href="#software">Software</a><a href="#tools">Tools</a><a href="#sim">Simulator</a><a href="print">Print Version</a></div></nav>
+<header id="hero-stage" class="stage"><div class="sticky">
+  <div class="eyebrow">TEAM 10989 &nbsp;|&nbsp; BLAST ROBOTICS</div><h1>PHOENIX</h1>
+  <div class="canvaswrap"><canvas id="hero"></canvas><div class="callout-l l1"><b>Drive</b><span>Four swerve modules, 5.15 : 1, field-centric.</span></div><div class="callout-l l2"><b>Intake</b><span>Kraken pivot arm with a roller bed that reaches over the bumper.</span></div><div class="callout-l l3"><b>Hopper</b><span>Slides out with the arm. Open top, about 50 fuel.</span></div><div class="callout-l r1"><b>Shooter</b><span>3 in drum on two Krakens, up to 6000 rpm.</span></div><div class="callout-l r2"><b>Hood</b><span>27.5° of travel on a 29.6 : 1 winch.</span></div><div class="callout-l r3"><b>Software</b><span>Distance sets drum speed and hood angle. Aim on the move.</span></div></div>
+  <div class="scrollcue">scroll to turn the robot &darr;</div></div></header>
 <main>
-<section id="robot" class="reveal">
-  <h2><span class="n">01</span>The robot at a glance</h2>
-  <p class="lead">Phoenix is built around one idea: collect fuel fast over the bumper, hold a lot of it, and shoot from a distance with a drum that is always spun up to the right speed.</p>
-  <div class="grid">
-    <div class="card"><h3><i>Drive</i>Swerve</h3><p>Four swerve modules, field-centric, with a measured top speed of about 5.99 m/s at 12 V. Drive ratio 5.1545 : 1, steer ratio 12.1 : 1, 2 in wheels.</p></div>
-    <div class="card"><h3><i>Intake</i>Pivoting, over the bumper</h3><p>A Kraken-driven arm swings out in about 0.75 s and runs a roller bed. The hopper slides out as the arm deploys.</p></div>
-    <div class="card"><h3><i>Hopper</i>Open top</h3><p>Holds about 50 fuel and overflows over the top, so the intake never has to stop. An agitator keeps the pile moving toward the shooter.</p></div>
-    <div class="card"><h3><i>Shooter</i>Drum and hood</h3><p>A 3 in drum on two Krakens (up to 6000 rpm) and an adjustable hood. Distance sets the drum speed and the hood angle.</p></div>
-  </div>
-</section>
-
-<section id="mechanical" class="reveal">
-  <h2><span class="n">02</span>Mechanical</h2>
-  <p class="lead">The CAD is an Onshape assembly of five subassemblies: Drive Train, Intake, Hopper, Shooter and Bumper.</p>
-  <div class="grid">
-    <div class="card"><h3><i>Subassembly</i>Drive train</h3>
-      <p>WCP Swerve X2i modules at the four corners on a belly-pan frame. Wheel radius 2 in. Drive supply limit 70 A, steer stator limit 60 A.</p>
-      <table><tr><th>Item</th><th>Value</th></tr><tr><td>Drive gear ratio</td><td>5.1545 : 1</td></tr><tr><td>Steer gear ratio</td><td>12.1 : 1</td></tr><tr><td>Free speed at 12 V</td><td>5.99 m/s (measured)</td></tr></table></div>
-    <div class="card"><h3><i>Subassembly</i>Intake</h3>
-      <p>A pivoting arm carries the roller bed, so the collecting rollers reach out past the bumper when deployed and fold back inside the frame when stowed. Rollers are 1.125 in diameter.</p>
-      <table><tr><th>Item</th><th>Value</th></tr><tr><td>Pivot travel</td><td>0.925 rotations (stowed to deployed)</td></tr><tr><td>Deploy or stow time</td><td>about 0.75 s</td></tr><tr><td>Roller speed</td><td>38 rps (closed loop)</td></tr></table></div>
-    <div class="card"><h3><i>Subassembly</i>Hopper</h3>
-      <p>A sliding hopper with polycarbonate side walls. The arm pushes it forward as it deploys. An agitator and a spindle move fuel toward the shooter; the hopper has an open top with no capacity limit that stops the intake.</p></div>
-    <div class="card"><h3><i>Subassembly</i>Shooter</h3>
-      <p>A 3 in drum on two Kraken motors, 1 : 1, with feed rollers and an adjustable hood. The hood moves through a winch with a 29.6 : 1 reduction to travel 27.5&deg;.</p>
-      <table><tr><th>Item</th><th>Value</th></tr><tr><td>Drum</td><td>3 in, up to 6000 rpm</td></tr><tr><td>Motors</td><td>2 &times; Kraken (80 A supply, 100 A stator)</td></tr><tr><td>Hood travel</td><td>27.5&deg; (measured)</td></tr></table></div>
-  </div>
-</section>
-
-<section id="software" class="reveal">
-  <h2><span class="n">03</span>Software</h2>
-  <p class="lead">Java, command-based, with CTRE Phoenix 6 for all the motors. The numbers below are read from the robot code (branch <code>viratScaffold</code>).</p>
-  <div class="grid">
-    <div class="card"><h3><i>Driving</i>Field-centric, open loop</h3>
-      <p>Sticks are slew-limited at 3.0 per second on x, y and rotation. While the shoot trigger is held, translation and rotation are scaled to 30% so the drivetrain does not starve the drum of voltage. Aimed shots are not slew limited, so shooting on the move answers instantly.</p>
-      <p>A right-bumper slow mode also uses 0.3&times;. To aim, the back of the robot faces the hub with a heading P gain of 8.0, a 1&deg; tolerance, and a right-stick nudge of 0.2&times; clamped to &plusmn;20&deg;.</p></div>
-    <div class="card"><h3><i>Intake</i>Motion Magic pivot</h3>
-      <p>The pivot is a Kraken with a CANcoder on the output. Stowed is &minus;0.48 rotations and deployed is +0.45. Motion Magic runs at 1.5 rot/s cruise, 12 rot/s&sup2; acceleration and 60 rot/s&sup3; jerk, a snappy profile.</p>
-      <p>B toggles stow and deploy. Rollers run whenever the arm is deployed and not outtaking. Holding X outtakes at &minus;0.5 duty while deployed. On boot the pivot homes at 15% duty to the nearer end until it stalls (25 A for 0.15 s, 3 s timeout) and stores a home trim.</p></div>
-    <div class="card"><h3><i>Shooting</i>Drum and hood tables</h3>
-      <p>Spin-up uses Motion Magic at 150 rps/s with a +300 rpm overramp that decays over 0.5 s. The shot is ready when the drum is within +300 / &minus;100 rpm of target.</p>
-      <table><tr><th>Distance</th><th>Drum rpm</th><th>Hood</th></tr>
-        <tr><td>0.5 m</td><td>3100</td><td>3.0&deg;</td></tr><tr><td>1.0 m</td><td>3350</td><td>3.4&deg;</td></tr><tr><td>1.5 m</td><td>3500</td><td>4.6&deg;</td></tr><tr><td>2.0 m</td><td>3750</td><td>5.8&deg;</td></tr>
-        <tr><td>2.5 m</td><td>4000</td><td>7.0&deg;</td></tr><tr><td>3.0 m</td><td>4200</td><td>7.8&deg;</td></tr><tr><td>3.5 m</td><td>4500</td><td>7.8&deg;</td></tr><tr><td>4.0 m</td><td>4750</td><td>8.0&deg;</td></tr></table></div>
-    <div class="card"><h3><i>Hopper</i>Agitator and feed</h3>
-      <p>The agitator trickles at &minus;10 rps during a match and runs up to 40 rps; the spindle idles at +10 rps. When shooting, the spindle is commanded to &minus;30 rps and the hopper kicks to full feed once the drum is at speed.</p>
-      <p>Hood motion: stow is 0 and the deploy span is 27.5&deg; with Motion Magic at 3 rps cruise, 18 acceleration and 75 jerk.</p></div>
-  </div>
-</section>
-
-<section id="tools" class="reveal">
-  <h2><span class="n">04</span>Tools</h2>
-  <p class="lead">Two pages from the robot repository, hosted here.</p>
-  <div class="grid">
-    <div class="card"><h3><i>Tool</i>Aim model</h3><p>Interactive map of the valid shot region: launch angle against speed at each distance, with drag and backspin lift, the stationary lookup table and a shoot-on-the-move view. It exports the table to Java.</p><a class="btn" href="tools/aim-model">Open the aim model</a></div>
-    <div class="card"><h3><i>Tool</i>Controller map</h3><p>The driver and operator controller map, synced with the robot's bindings, with a match and test toggle. Print it for the pit poster.</p><a class="btn" href="tools/controls">Open the controller map</a></div>
-  </div>
-</section>
-
-<section id="sim" class="reveal">
-  <h2><span class="n">05</span>Phoenix in the simulator</h2>
-  <p class="lead">We built Phoenix into the community REBUILT simulator so we can practice drive feel and shot cycles. It is an unofficial browser extension that carries only edits and downloads the game files from the site, so none of the game's code is copied.</p>
-  <div class="shots">
-    <figure><img src="assets/sim-picker.png" alt="Phoenix in the robot picker" loading="lazy"><figcaption>Phoenix in the robot picker with its spec panel.</figcaption></figure>
-    <figure><img src="assets/sim-shooting.png" alt="Phoenix shooting in a match" loading="lazy"><figcaption>Shooting from the CAD-accurate model.</figcaption></figure>
-    <figure><img src="assets/sim-intake.png" alt="Phoenix intaking" loading="lazy"><figcaption>The open-top hopper keeps taking fuel past 50.</figcaption></figure>
-  </div>
-  <div class="callout">The extension blocks sending any result while a mod robot is selected. Please do not submit scores with modded robots.</div>
-  <a class="btn" href="https://github.com/vrobot-2/nix-10989-rebuilt-sim/releases/latest">Download the extension</a><a class="btn alt" href="https://github.com/vrobot-2/nix-10989-rebuilt-sim">Source and install steps</a>
-</section>
-</main>
-
-<footer>BLAST Robotics &middot; Team 10989 &middot; Berwyn, PA &nbsp;|&nbsp; <a href="https://github.com/BLAST-Robotics/2026-REBUILT-Phoenix">Robot code</a> &nbsp;|&nbsp; <a href="https://team10989.org">team10989.org</a></footer>
-<script src="site.js"></script>
-</body>
-</html>
+<section id="contents" class="cream"><div class="wrap"><div class="sechead"><h2>Contents</h2><span class="idx">INDEX</span></div>
+<div class="cgroup">Mechanical</div><a class="crow" href="#drivetrain"><span>01</span>Drive train</a><a class="crow" href="#intake"><span>02</span>Intake</a><a class="crow" href="#hopper"><span>03</span>Hopper</a><a class="crow" href="#shooter"><span>04</span>Shooter and hood</a><div class="cgroup">Software</div><a class="crow" href="#software"><span>05</span>Software</a><div class="cgroup">Tools</div><a class="crow" href="#tools"><span>06</span>Aim model and controller map</a><div class="cgroup">Simulator</div><a class="crow" href="#sim"><span>07</span>Phoenix in the REBUILT simulator</a></div></section>
+<section id="drivetrain" class="mech "><div class="wrap">
+<div class="sechead"><span class="num">01</span><h2>Drive train</h2></div>
+<div class="split reveal"><div class="viewer-col"><div class="viewer" data-views='[["Drive train","drive"],["Swerve module","swerve"]]'><canvas></canvas><div class="hint">drag to rotate</div></div><div class="tabs"><button class="tab on" data-i="0">Drive train</button><button class="tab" data-i="1">Swerve module</button></div></div>
+<div class="feat"><h4>Features</h4><ul><li>Four WCP Swerve X2i modules at the corners<ul><li>2 in wheels</li><li>Drive 5.1545 : 1, steer 12.1 : 1</li><li>Drive supply limit 70 A, steer stator limit 60 A</li></ul></li><li>Aluminium belly pan under the frame<ul><li>Bottom plate of the frame in the CAD</li></ul></li><li>Measured free speed about 5.99 m/s at 12 V<ul><li>Field-centric, open-loop driving</li><li>Stick inputs slew-limited at 3.0 per second</li></ul></li></ul></div></div></div></section>
+<section id="intake" class="mech alt"><div class="wrap">
+<div class="sechead"><span class="num">02</span><h2>Intake</h2></div>
+<div class="split reveal"><div class="viewer-col"><div class="viewer" data-views='[["Intake","intake"]]'><canvas></canvas><div class="hint">drag to rotate</div></div></div>
+<div class="feat"><h4>Features</h4><ul><li>A pivoting arm carries the roller bed over the bumper<ul><li>Folds back inside the frame when stowed</li><li>Rollers are 1.125 in, closed loop at 38 rps</li></ul></li><li>Kraken pivot with a CANcoder on the output<ul><li>1 : 1 to the arm</li><li>Stowed at −0.48 rot, deployed at +0.45 rot (0.925 rot of travel)</li></ul></li><li>Deploys or stows in about 0.75 s<ul><li>Motion Magic: 1.5 rot/s cruise, 12 rot/s² acceleration, 60 rot/s³ jerk</li><li>Homes itself on boot to the nearer end, 15% duty until it stalls</li></ul></li><li>Hold X to outtake at −0.5 duty while deployed<ul><li>B toggles stow and deploy</li><li>Rollers run whenever the arm is deployed and not outtaking</li></ul></li></ul></div></div></div></section>
+<section id="hopper" class="mech "><div class="wrap">
+<div class="sechead"><span class="num">03</span><h2>Hopper</h2></div>
+<div class="split reveal"><div class="viewer-col"><div class="viewer" data-views='[["Robot","hero"]]'><canvas></canvas><div class="hint">drag to rotate</div></div></div>
+<div class="feat"><h4>Features</h4><ul><li>A sliding hopper that the intake arm pushes out<ul><li>Polycarbonate side walls</li><li>Slides forward as the arm deploys</li></ul></li><li>Open top: about 50 fuel, then it overflows<ul><li>The intake never has to stop collecting</li><li>An agitator keeps the pile moving toward the shooter</li></ul></li><li>Agitator and spindle<ul><li>Agitator trickles at −10 rps in a match and runs up to 40 rps (30 A supply, 40 A stator)</li><li>Spindle idles at +10 rps and runs −30 rps when shooting</li><li>Kicks to full feed once the drum is at speed</li></ul></li></ul></div></div></div></section>
+<section id="shooter" class="mech alt"><div class="wrap">
+<div class="sechead"><span class="num">04</span><h2>Shooter and hood</h2></div>
+<div class="split reveal"><div class="viewer-col"><div class="viewer" data-views='[["Shooter","shooter"]]'><canvas></canvas><div class="hint">drag to rotate</div></div></div>
+<div class="feat"><h4>Features</h4><ul><li>3 in drum, 1 : 1, on two Kraken motors<ul><li>Up to 6000 rpm (80 A supply, 100 A stator)</li><li>Spin-up with Motion Magic at 150 rps/s</li><li>Overramp of +300 rpm that decays over 0.5 s</li></ul></li><li>Adjustable hood, 27.5° of travel<ul><li>Moves through a winch with a 29.6 : 1 reduction</li><li>Motion Magic: 3 rps cruise, 18 acceleration, 75 jerk</li><li>Stowed at 0</li></ul></li><li>Distance sets the drum speed and the hood angle<ul><li>Ready when the drum is within +300 / −100 rpm of target</li><li>Lookup tables in the Software section</li></ul></li></ul></div></div></div></section>
+<section id="software" class="soft"><div class="wrap"><div class="sechead"><span class="num">05</span><h2>Software</h2></div>
+<p class="lead reveal">Java and command-based, with CTRE Phoenix 6 on every motor. Numbers are read from the robot code (branch <code>viratScaffold</code>).</p>
+<div class="cards reveal"><div class="card"><h3>Driving</h3><ul><li>Field-centric, open loop, 5.99 m/s at 12 V</li><li>Slew limits of 3.0 per second on x, y and rotation</li><li>While the shoot trigger is held, translation and rotation scale to 30% so the drivetrain does not starve the drum of voltage</li><li>Aimed shots are not slew limited, so shooting on the move answers instantly</li><li>Right bumper is a 0.3× slow mode</li></ul></div><div class="card"><h3>Aiming</h3><ul><li>The back of the robot faces the hub</li><li>Heading P gain 8.0, tolerance 1°, rate cap of 100% of the maximum angular rate</li><li>The right stick nudges the heading at 0.2×, clamped to ±20°</li></ul></div><div class="card"><h3>Intake logic</h3><ul><li>B: stowed to deploy with rollers on; deployed and running to stow; deployed and outtaking to resume intake</li><li>Rollers run whenever the arm is deployed and not outtaking</li><li>Boot homing at 15% duty until stall (25 A for 0.15 s, 3 s timeout) with a persistent home trim</li></ul></div><div class="card"><h3>Shooting</h3><ul><li>Drum Motion Magic at 150 rps/s, +300 rpm overramp over 0.5 s</li><li>At-speed band of +300 / −100 rpm</li><li>Hopper kicks to full feed once the drum is at speed</li><li>Hood: stow 0, deploy span 27.5°</li></ul></div></div>
+<div class="card wide reveal"><h3>Shot tables</h3><table><tr><th>Distance</th><th>Drum rpm</th><th>Hood</th></tr><tr><td>0.5 m</td><td>3100</td><td>3.0°</td></tr><tr><td>1.0 m</td><td>3350</td><td>3.4°</td></tr><tr><td>1.5 m</td><td>3500</td><td>4.6°</td></tr><tr><td>2.0 m</td><td>3750</td><td>5.8°</td></tr><tr><td>2.5 m</td><td>4000</td><td>7.0°</td></tr><tr><td>3.0 m</td><td>4200</td><td>7.8°</td></tr><tr><td>3.5 m</td><td>4500</td><td>7.8°</td></tr><tr><td>4.0 m</td><td>4750</td><td>8.0°</td></tr></table></div></div></section>
+<section id="tools" class="alt"><div class="wrap"><div class="sechead"><span class="num">06</span><h2>Tools</h2></div><p class="lead reveal">Two pages from the robot repository, hosted here.</p>
+<div class="cards reveal"><div class="card"><h3>Aim model</h3><p>Interactive map of the valid shot region: launch angle against speed at each distance, with drag and backspin lift, the stationary lookup table and a shoot-on-the-move view. It exports the table to Java.</p><a class="btn" href="tools/aim-model">Open the aim model</a></div><div class="card"><h3>Controller map</h3><p>The driver and operator controller map, synced with the robot’s bindings, with a match and test toggle. Print it for the pit poster.</p><a class="btn" href="tools/controls">Open the controller map</a></div></div></div></section>
+<section id="sim"><div class="wrap"><div class="sechead"><span class="num">07</span><h2>Phoenix in the simulator</h2></div>
+<p class="lead reveal">We built Phoenix into the community REBUILT simulator to practice drive feel and shot cycles. It is an unofficial browser extension that carries only edits and downloads the game files from the site, so none of the game’s code is copied.</p>
+<div class="shots reveal"><figure><img src="assets/sim-picker.png" alt="" loading="lazy"><figcaption>Phoenix in the robot picker.</figcaption></figure><figure><img src="assets/sim-shooting.png" alt="" loading="lazy"><figcaption>Shooting from the CAD-accurate model.</figcaption></figure><figure><img src="assets/sim-intake.png" alt="" loading="lazy"><figcaption>The open-top hopper keeps taking fuel past 50.</figcaption></figure></div>
+<div class="callout reveal">The extension blocks sending any result while a mod robot is selected. Please do not submit scores with modded robots.</div>
+<a class="btn" href="https://github.com/vrobot-2/nix-10989-rebuilt-sim/releases/latest">Download the extension</a><a class="btn alt" href="https://github.com/vrobot-2/nix-10989-rebuilt-sim">Source and install steps</a></div></section>
+</main><footer><img src="assets/blast-robotics.png" alt="BLAST Robotics"><div>BLAST Robotics &middot; Team 10989 &middot; Berwyn, PA<br><a href="https://github.com/BLAST-Robotics/2026-REBUILT-Phoenix">Robot code</a> &middot; <a href="https://team10989.org">team10989.org</a></div></footer><script src="site.js"></script></body></html>
